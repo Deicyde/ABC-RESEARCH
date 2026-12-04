@@ -1,0 +1,23 @@
+\documentclass{report}
+
+\usepackage{amssymb, amsthm, amsmath}
+\usepackage{hyperref}
+\usepackage[showmore, dep_graph]{blueprint}
+
+\input{macros/common}
+\input{macros/web}
+
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\title{ABC-RESEARCH: Effective Baker's Theorem and Unconditional Global \texttt{abc} Bounds in Lean 4}
+\author{ABC-RESEARCH}
+
+\begin{document}
+\maketitle
+\input{content}
+\end{document}

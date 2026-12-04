@@ -1,0 +1,149 @@
+\chapter{Effective Baker's Theorem (Archimedean and $p$-adic)}
+
+This chapter documents the unconditional Lean~4 formalization of Baker's theorem on linear forms in $n$ logarithms over $\R$ and $\Q_p$, proved purely from \texttt{Mathlib} without complex analysis, W\"ustholz multiplicity estimates, or custom axioms.
+
+\section{Elementary $n$-Logarithm Bounds}
+
+\begin{theorem}[Archimedean $n$-Log Baker Bound]
+\label{thm:arch-nlog-baker}
+\lean{AbcResearch.archimedean_n_log_baker}
+\leanok
+For every $n \ge 2$, pairwise distinct primes $q_0, \dots, q_{n-1}$, and nonzero integer vector $b \in \Z^n$ with $\max_i |b_i| \le B$, there is an explicit lower bound
+\[
+  \exp\!\bigl(-\mathrm{bakerNLogExpr}(n, q, B)\bigr)
+  \le \left|\sum_{i=0}^{n-1} b_i \log q_i\right|.
+\]
+\end{theorem}
+
+\begin{theorem}[$p$-adic $n$-Log Baker Bound]
+\label{thm:padic-nlog-baker}
+\lean{AbcResearch.padic_n_log_baker}
+\leanok
+For every $n \ge 2$, prime $p$, pairwise distinct primes $q_0, \dots, q_{n-1}$ coprime to $p$, and distinct exponent vectors $u, v \in \N^n$ bounded by $B$, $v_p\!\bigl(\prod q_i^{u_i} - \prod q_i^{v_i}\bigr)$ satisfies an explicit elementary upper bound via rational truncated exponential and logarithm polynomials.
+\end{theorem}
+
+\begin{theorem}[Single-Exponential $p$-adic $n$-Log Baker Bound]
+\label{thm:single-exp-padic-baker}
+\lean{AbcResearch.single_exp_padic_n_log_baker}
+\uses{thm:padic-nlog-baker}
+\leanok
+Using uniform $\bmod p^3$ coset reduction and coprime $\ell$-splitting, the dependence on $p$ and $n$ in the $p$-adic $n$-logarithm bound is reduced to single-exponential in $n$.
+\end{theorem}
+
+\section{Elimination of $(\log B)^n$ and $n^n$}
+
+\begin{theorem}[Zero-$(\log B)^n$ Archimedean $n$-Log Baker]
+\label{thm:zero-logbn-arch-baker}
+\lean{AbcResearch.sharpened_archimedean_n_log_baker}
+\uses{thm:arch-nlog-baker}
+\leanok
+Combining minimal-sublattice geometry with an Archimedean slab-Hermite doubling engine eliminates the $(\log B)^n$ factor, leaving only $(\log(\Omega B + 2) + n + 2)^3$.
+\end{theorem}
+
+\begin{theorem}[Zero-$(\log B)^n$ $p$-adic $n$-Log Baker]
+\label{thm:zero-logbn-padic-baker}
+\lean{AbcResearch.sharpened_padic_n_log_baker}
+\uses{thm:single-exp-padic-baker}
+\leanok
+Using clipped Euclidean balls in congruence sublattices and Blichfeldt's theorem eliminates the $(\log B)^n$ factor from the $p$-adic $n$-logarithm bound.
+\end{theorem}
+
+\begin{theorem}[Single-Exponential $C^n$ Archimedean Baker]
+\label{thm:cexp-arch-baker}
+\lean{AbcResearch.c_exp_archimedean_n_log_baker}
+\uses{thm:zero-logbn-arch-baker}
+\leanok
+Iterated Kummer--Besicovitch halving removes the super-exponential $n^n$ factor:
+\[
+  \exp\!\left(-2^{450 n + 130} (\log(n+2))^{4n} \Omega W^3\right)
+  \le \left|\sum_{i=0}^{n-1} b_i \log q_i\right|.
+\]
+\end{theorem}
+
+\begin{theorem}[Single-Exponential $C^n$ $p$-adic Baker]
+\label{thm:cexp-padic-baker}
+\lean{AbcResearch.c_exp_padic_n_log_baker}
+\uses{thm:zero-logbn-padic-baker, thm:cexp-arch-baker}
+\leanok
+General $\ell$-saturation of minimal congruence sublattices removes the $n^n$ factor from the global $p$-adic $n$-logarithm Baker bound.
+\end{theorem}
+
+\begin{theorem}[General Primitive-Base $C^n$ Baker Bounds]
+\label{thm:primitive-cexp-baker}
+\lean{AbcResearch.c_exp_archimedean_n_log_baker_primitive, AbcResearch.c_exp_padic_n_log_baker_primitive}
+\uses{thm:cexp-arch-baker, thm:cexp-padic-baker}
+\leanok
+Both single-exponential $C^n$ Archimedean and $p$-adic Baker bounds extend unconditionally from distinct primes to arbitrary primitive integer bases.
+\end{theorem}
+
+\chapter{Unconditional Global \texttt{abc} Bounds and the Cyclic Ideal Slab Engine}
+
+This chapter presents the purely algebraic cyclic ideal slab and Cartesian fat-point engine yielding an unconditional global subexponential \texttt{abc} bound.
+
+\begin{theorem}[Cyclic Ideal Slab Injectivity]
+\label{thm:cyclic-ideal-slab}
+\lean{AbcResearch.cyclic_ideal_slab_injectivity}
+\leanok
+For $m \ge 2$ and any prime $q$, the evaluation map on the cyclic-ideal slab space is injective, giving a full-rank non-vanishing minor without prime-exponent pigeonholing.
+\end{theorem}
+
+\begin{theorem}[Slab Height--Determinant Inequality]
+\label{thm:slab-height-det}
+\lean{AbcResearch.slab_height_determinant_inequality}
+\uses{thm:cyclic-ideal-slab}
+\leanok
+The non-vanishing slab minor satisfies an explicit Archimedean/non-Archimedean height--determinant inequality controlling the radical and height of coprime triples.
+\end{theorem}
+
+\begin{theorem}[Cartesian Tuple $\sqrt{\log}$ \texttt{abc} Bound]
+\label{thm:cartesian-tuple-abc}
+\lean{AbcResearch.cartesian_tuple_sqrt_log_abc_bound}
+\uses{thm:slab-height-det}
+\leanok
+Multi-tuple Cartesian fat-point shell filtration yields a square-root-logarithm control on tuple heights.
+\end{theorem}
+
+\begin{theorem}[Unconditional Global Single-$\log_3$ \texttt{abc} Bound]
+\label{thm:single-log3-abc}
+\lean{AbcResearch.unconditional_global_single_log3_abc}
+\uses{thm:cartesian-tuple-abc, thm:primitive-cexp-baker}
+\leanok
+There exists an absolute constant $C > 0$ such that for all coprime positive integers $a, b, c$ with $a + b = c$ and $R = \rad(abc)$,
+\[
+  \log c \le \exp\!\left(C \cdot \frac{\log R \cdot \log_3 R}{\log_2 R}\right).
+\]
+\end{theorem}
+
+\chapter{Zero-Baker Effective Pad\'e Approximations}
+
+\begin{theorem}[Gauss--Baker--Chudnovsky Effective Irrationality Measure]
+\label{thm:gauss-chudnovsky}
+\lean{AbcResearch.GaussChudnovskyEffectiveIrrationalityAndZeroBakerThueAbc.effective_gauss_baker_chudnovsky_irrationality_measure}
+\leanok
+Using explicit hypergeometric Pad\'e approximants and Chudnovsky denominator cancellation, we obtain an effective irrationality measure and zero-Baker polynomial Thue bound.
+\end{theorem}
+
+\begin{theorem}[Hermite--Rickert Simultaneous Pad\'e Irrationality Measure]
+\label{thm:hermite-rickert}
+\lean{AbcResearch.HermiteRickertSimultaneousPadeAndZeroBakerPellElliptic.effective_hermite_rickert_simultaneous_irrationality_measure}
+\leanok
+Simultaneous Pad\'e approximants with Hermite--Genocchi remainder bounds yield an effective simultaneous irrationality measure and zero-Baker Pell/genus-1 bounds.
+\end{theorem}
+
+\begin{theorem}[Mahler--Chudnovsky Multi-Place Pad\'e and Thue--Mahler Bound]
+\label{thm:mahler-chudnovsky}
+\lean{AbcResearch.MahlerChudnovskyMultiPlacePadeAndZeroBakerThueAbc.effective_zeroBaker_abc_thueMahler_power_bound}
+\uses{thm:gauss-chudnovsky}
+\leanok
+Composite $p$-adic multi-place Pad\'e divisibility yields an effective hybrid repulsion dichotomy and a zero-Baker Thue--Mahler power bound.
+\end{theorem}
+
+\chapter{Arithmetic Geometry, CM Twists, and Uniform Effective Bounds}
+
+\begin{theorem}[Uniform-Genus Effective $S$-Integral Points on CM Twists]
+\label{thm:uniform-genus-cm-twist}
+\lean{AbcResearch.unconditional_uniform_genus_effective_S_integral_cmTwist}
+\uses{thm:single-log3-abc}
+\leanok
+For all $p, d, S_0 \ge 1$ and all $S_0$-integral rational points $(u, t)$ with $t > 0$ on the hyperelliptic CM twist $C_{p,d} : u^2 + 4 d t^p = 1$, $\log(\mathrm{den}(u))$ is bounded unconditionally and uniformly in the genus $g = (p-1)/2$.
+\end{theorem}

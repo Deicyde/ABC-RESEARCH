@@ -1,0 +1,14 @@
+/.lake
+/blueprint/web
+/blueprint/print
+/blueprint/*.aux
+/blueprint/*.log
+/blueprint/*.pdf
+/blueprint/*.bbl
+/blueprint/*.blg
+/blueprint/*.toc
+__pycache__/
+*.py[cod]
+.DS_Store
+*.swp
+*.swo
