@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: leanprover/lean-action@v1
         with:
-          build-args: AbcResearch.AxiomAudit
+          build-args: -j 1 AbcResearch.AxiomAudit
       - name: Verify AxiomAudit output (0 sorry, 0 custom axiom)
         run: |
           OUT=$(lake env lean AbcResearch/AxiomAudit.lean 2>&1)
