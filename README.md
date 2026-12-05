@@ -47,6 +47,14 @@ lake build AbcResearch
 
 `AbcResearch/AxiomAudit.lean` runs `#print axioms` on every flagship theorem listed above. Every declaration must depend solely on `[propext, Classical.choice, Quot.sound]`.
 
+[`Challenge.lean`](Challenge.lean) states ten of these theorems with `sorry` in place of the proofs. It depends only on Mathlib: the definitions its statements use are copied from the proof files. [`comparator.json`](comparator.json) lists the ten. On Linux with `bubblewrap` installed,
+
+```bash
+lake comparator
+```
+
+builds `AbcResearch.AxiomAudit` in a sandbox and checks that it proves exactly the statements of `Challenge.lean`, that the proofs use no axioms other than the three above, and that Lean's kernel accepts them. `lake comparator --paranoid` also runs the other checkers that ship with Lean.
+
 ---
 
 ## Blueprint

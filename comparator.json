@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "AbcResearch.AxiomAudit",
+  "theorem_names": [
+    "AbcResearch.unconditional_global_single_log3_abc",
+    "AbcResearch.archimedean_n_log_baker",
+    "AbcResearch.padic_n_log_baker",
+    "AbcResearch.c_exp_archimedean_n_log_baker",
+    "AbcResearch.c_exp_padic_n_log_baker",
+    "AbcResearch.c_exp_archimedean_n_log_baker_primitive",
+    "AbcResearch.c_exp_padic_n_log_baker_primitive",
+    "AbcResearch.GaussChudnovskyEffectiveIrrationalityAndZeroBakerThueAbc.effective_gauss_baker_chudnovsky_irrationality_measure",
+    "AbcResearch.HermiteRickertSimultaneousPadeAndZeroBakerPellElliptic.effective_hermite_rickert_simultaneous_irrationality_measure",
+    "AbcResearch.MahlerChudnovskyMultiPlacePadeAndZeroBakerThueAbc.effective_zeroBaker_abc_thueMahler_power_bound"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
