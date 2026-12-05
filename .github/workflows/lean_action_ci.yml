@@ -13,14 +13,29 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    env:
-      LEAN_NUM_THREADS: "1"
 
     steps:
       - uses: actions/checkout@v4
+      - name: Add 16GB swap to prevent OOM on large Lean modules
+        run: |
+          sudo fallocate -l 16G /swapfile
+          sudo chmod 600 /swapfile
+          sudo mkswap /swapfile
+          sudo swapon /swapfile
+          free -h
       - uses: leanprover/lean-action@v1
         with:
-          build-args: AbcResearch.AxiomAudit
+          build: false
+      - name: Build flagship Baker, Pade, Slab, and AxiomAudit targets
+        run: |
+          lake build AbcResearch.Baker.ArchimedeanNLogBaker AbcResearch.Baker.PadicNLogBaker
+          lake build AbcResearch.Baker.CExpArchimedeanBaker AbcResearch.Baker.CExpPadicBaker
+          lake build AbcResearch.Baker.PrimitiveBaseCExpArchimedeanBaker AbcResearch.Baker.PrimitiveBaseCExpPadicBaker
+          lake build AbcResearch.Pade.GaussChudnovskyEffectiveIrrationalityAndZeroBakerThueAbc
+          lake build AbcResearch.Pade.HermiteRickertSimultaneousPadeAndZeroBakerPellElliptic
+          lake build AbcResearch.Pade.MahlerChudnovskyMultiPlacePadeAndZeroBakerThueAbc
+          lake build AbcResearch.Slab.CyclicIdealFatPointAndSingleLog3Abc
+          lake build AbcResearch.AxiomAudit
       - name: Verify AxiomAudit output (0 sorry, 0 custom axiom)
         run: |
           OUT=$(lake env lean AbcResearch/AxiomAudit.lean 2>&1)
